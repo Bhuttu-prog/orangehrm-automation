@@ -1,4 +1,5 @@
 from selenium.webdriver.common.by import By
+from utilities.waits import visible, clickable, url_contains
 
 class LoginPage:
     username=(By.NAME,"username")
@@ -9,15 +10,20 @@ class LoginPage:
         self.driver=driver
 
     def enter_username(self,uname):
-        self.driver.find_element(*self.username).send_keys(uname)
+        el = visible(self.driver, self.username)
+        el.clear()
+        el.send_keys(uname)
 
     def enter_password(self,pwd):
-        self.driver.find_element(*self.password).send_keys(pwd)
+        el = visible(self.driver, self.password)
+        el.clear()
+        el.send_keys(pwd)
 
     def click_login(self):
-        self.driver.find_element(*self.login_btn).click()
+        clickable(self.driver, self.login_btn).click()
 
     def login(self,uname,pwd):
         self.enter_username(uname)
-        self.enter_username(pwd)
+        self.enter_password(pwd)
         self.click_login()
+        url_contains(self.driver, "/dashboard")
